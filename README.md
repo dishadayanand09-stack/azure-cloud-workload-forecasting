@@ -88,6 +88,19 @@ Persistence achieved the lowest average CPU forecast error across five rolling-v
 
 The final model repeats the most recently observed training value across the forecast horizon.
 
+## Final Holdout Evaluation
+
+The persistence forecasting model was evaluated on the final 24 observations using the following metrics:
+
+| Target | MAE | RMSE | Bias |
+|---|---:|---:|---:|
+| Active VM Count | 0.000000 | 0.000000 | 0.000000 |
+| Aggregate CPU Utilization | 0.146782 | 0.184785 | 0.104432 |
+
+CPU utilization error metrics are expressed in percentage points. Bias is calculated as actual minus forecast.
+
+The model achieved zero forecasting error for active VM count and a mean absolute error of approximately 0.147 percentage points for aggregate CPU utilization on the holdout data.
+
 ## Workload Analysis
 
 The analysis examines:
