@@ -1,6 +1,6 @@
 # Azure Cloud Workload Forecasting
 
-**Atomity AI/ML Engineering Take-Home Challenge**
+Atomity AI/ML Engineering Take-Home Challenge
 
 ## Project Overview
 
@@ -17,7 +17,7 @@ The objective is to forecast the final 24 five-minute observations, representing
 
 The original challenge dataset contains 10,000 VMs and 134 observations per VM, totaling 1,340,000 CPU readings.
 
-Download the `data-v1` release from:
+Download the data-v1 release from:
 
 https://github.com/atomityhq/forecasting-challenge/releases/tag/data-v1
 
@@ -36,9 +36,17 @@ Clone this repository, navigate into the project directory, and create a virtual
 
 On Windows:
 
-```powershell
+```
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+```
+
+On macOS or Linux:
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -e ".[dev]"
 ```
 
@@ -46,7 +54,7 @@ python -m pip install -e ".[dev]"
 
 Run:
 
-```powershell
+```
 python generate_predictions.py --data challenge_data --output predictions.csv
 ```
 
@@ -54,7 +62,7 @@ The command reads the original CPU dataset, constructs aggregate targets, reserv
 
 The output file contains exactly:
 
-```text
+```
 timestamp,active_vm_count,aggregate_cpu_utilization
 ```
 
@@ -73,7 +81,7 @@ The following models were evaluated using rolling-origin validation:
 Persistence achieved the lowest average CPU forecast error across five rolling-validation windows.
 
 | Model | MAE | RMSE |
-|---|---:|---:|
+|---|---|---|
 | Persistence | 0.203427 | 0.244942 |
 | Moving average (12) | 0.242838 | 0.280380 |
 | Moving average (24) | 0.260740 | 0.294380 |
@@ -105,7 +113,7 @@ See `reports/final_report.md` for methodology, findings, limitations and capacit
 
 Run:
 
-```powershell
+```
 python -m pytest -q
 ```
 
